@@ -373,9 +373,9 @@ if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMed
         const group = target.closest('.service-line, .section') || target.parentElement;
         const order = revealOrder.get(group) || 0;
         revealOrder.set(group, order + 1);
-        target.style.setProperty('--reveal-delay', `${Math.min(order * 75, 525)}ms`);
+        target.style.setProperty('--reveal-delay', `${Math.min(order * 50, 250)}ms`);
         Array.from(target.children).forEach((child, index) => {
-            child.style.setProperty('--reveal-child-delay', `${index * 65}ms`);
+            child.style.setProperty('--reveal-child-delay', `${index * 35}ms`);
         });
         target.classList.add('scroll-reveal');
         revealObserver.observe(target);

@@ -30,6 +30,16 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1.5rem); }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: page-transition-out .18s ease-in both; }
+::view-transition-new(root) { animation: page-transition-in .38s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes page-transition-out {
+    to { opacity: 0; transform: translateY(-.35rem); }
+}
+@keyframes page-transition-in {
+    from { opacity: 0; transform: translateY(.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
 body {
     min-width: 320px;
     margin: 0;
@@ -800,15 +810,15 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-visual.is-active::after { opacity: .35; }
 .scroll-reveal {
     opacity: 0;
-    transform: translateY(1.25rem) scale(.99);
-    transition: opacity .65s ease var(--reveal-delay, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
+    transform: translateY(.8rem) scale(.995);
+    transition: opacity .45s ease var(--reveal-delay, 0ms), transform .55s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
 }
 .scroll-reveal > :not(.service-detail-content) {
     opacity: 0;
-    transform: translateY(.7rem);
+    transform: translateY(.45rem);
     transition:
-        opacity .55s ease calc(var(--reveal-delay, 0ms) + var(--reveal-child-delay, 0ms)),
-        transform .65s cubic-bezier(.2,.8,.2,1) calc(var(--reveal-delay, 0ms) + var(--reveal-child-delay, 0ms));
+        opacity .38s ease calc(var(--reveal-delay, 0ms) + var(--reveal-child-delay, 0ms)),
+        transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--reveal-delay, 0ms) + var(--reveal-child-delay, 0ms));
 }
 .scroll-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 .scroll-reveal.is-visible > :not(.service-detail-content) { opacity: 1; transform: translateY(0) scale(1); }
@@ -1306,6 +1316,7 @@ main[style*="max-width: 800px"] > div[style*="background: #0a1527"] p { color: v
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 .site-tile {
     position: relative;
