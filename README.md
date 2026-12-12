@@ -29,6 +29,8 @@ The four service line sections and all 16 service dropdowns appear together on t
 
 - `assets/style.css` — shared responsive design system and legacy page styling
 - `assets/page-router.js` — hash-based view routing and compatibility with legacy page and service links
+- `assets/ambient-helix.js` — lightweight, reduced-motion-aware chrome helix artwork in the Process and About heroes
+- `assets/cog-train.js` — animated cog visual alongside the four Process steps
 - `assets/site.js` — accessible mobile navigation, service-interest preselection, card spotlights, and nested service-line disclosures
 - `assets/light-curtain.js` — interactive, reduced-motion-aware WebGL hero effect
 - `assets/light-bloom.js` — responsive WebGL Light Bloom across the homepage closing section and footer
