@@ -40,7 +40,10 @@ body {
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
-.page-router-ready .page-view:not(.is-active) { display: none !important; }
+.page-router-ready .page-view { transition: opacity .22s ease; }
+.page-router-ready .page-view.is-leaving,
+.page-router-ready .page-view.is-entering { opacity: 0; }
+.page-router-ready .page-view:not(.is-active):not(.is-leaving) { display: none !important; }
 img, svg { max-width: 100%; }
 img { display: block; }
 a { color: inherit; }

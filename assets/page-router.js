@@ -8,7 +8,9 @@
     const description = document.querySelector('meta[name="description"]');
     const navigationLinks = Array.from(document.querySelectorAll('.site-nav [data-view-link]'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const PAGE_FADE_DURATION = 220;
     let activePage = 'home';
+    let transitionTimer = 0;
 
     const snapToTop = () => {
         const root = document.documentElement;
@@ -25,16 +27,50 @@
         }
     };
 
+    const activateView = (view, target, fadeIn) => {
+        views.forEach((candidate) => {
+            candidate.classList.toggle('is-active', candidate === view);
+            candidate.classList.remove('is-leaving', 'is-entering');
+        });
+        document.body.className = view.dataset.bodyClass || '';
+
+        if (fadeIn) {
+            view.classList.add('is-entering');
+            window.requestAnimationFrame(() => {
+                window.requestAnimationFrame(() => view.classList.remove('is-entering'));
+            });
+        }
+
+        if (target) {
+            revealTarget(target);
+            if (target.closest('.page-view:not(.is-active)')) return;
+            window.requestAnimationFrame(() => {
+                target.scrollIntoView({
+                    behavior: reducedMotion.matches ? 'auto' : 'smooth',
+                    block: 'start',
+                });
+            });
+        } else {
+            snapToTop();
+        }
+
+        window.dispatchEvent(new CustomEvent('site:viewchange', { detail: { page: activePage } }));
+    };
+
     const showPage = (page, target = null) => {
         const view = views.get(page) || views.get('home');
         if (!view) return;
+        const previousView = Array.from(views.values()).find((candidate) => candidate.classList.contains('is-active'));
+        const shouldFade = Boolean(previousView && previousView !== view && !reducedMotion.matches);
+
+        if (transitionTimer) {
+            window.clearTimeout(transitionTimer);
+            transitionTimer = 0;
+        }
+        views.forEach((candidate) => candidate.classList.remove('is-leaving', 'is-entering'));
+
         activePage = view.dataset.pageView;
 
-        views.forEach((candidate) => {
-            candidate.classList.toggle('is-active', candidate === view);
-        });
-
-        document.body.className = view.dataset.bodyClass || '';
         document.title = view.dataset.pageTitle || document.title;
         if (description && view.dataset.pageDescription) {
             description.content = view.dataset.pageDescription;
@@ -52,20 +88,15 @@
         header?.querySelector('.site-nav')?.classList.remove('is-open');
         menuButton?.setAttribute('aria-expanded', 'false');
 
-        if (target) {
-            revealTarget(target);
-            if (target.closest('.page-view:not(.is-active)')) return;
-            window.requestAnimationFrame(() => {
-                target.scrollIntoView({
-                    behavior: reducedMotion.matches ? 'auto' : 'smooth',
-                    block: 'start',
-                });
-            });
+        if (shouldFade) {
+            previousView.classList.add('is-leaving');
+            transitionTimer = window.setTimeout(() => {
+                transitionTimer = 0;
+                activateView(view, target, true);
+            }, PAGE_FADE_DURATION);
         } else {
-            snapToTop();
+            activateView(view, target, false);
         }
-
-        window.dispatchEvent(new CustomEvent('site:viewchange', { detail: { page: activePage } }));
     };
 
     const syncFromLocation = () => {
