@@ -93,12 +93,6 @@
         if (window.location.hash !== nextHash) window.history.pushState({ serviceBrowser: true }, '', nextHash);
     };
 
-    const dispatchSelection = (selected) => {
-        browser.dispatchEvent(new CustomEvent('service:selectionchange', {
-            detail: { selected },
-        }));
-    };
-
     const selectArea = (area, { updateLocation = false } = {}) => {
         activeArea = area;
         areaButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === area.id)));
@@ -108,7 +102,6 @@
         detailHost.replaceChildren();
         serviceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
         if (updateLocation) updateHash(area.id);
-        dispatchSelection(false);
     };
 
     const selectService = (service, { updateLocation = false, scroll = false } = {}) => {
@@ -130,7 +123,6 @@
         detailPanel.setAttribute('aria-labelledby', title.id);
         detailPanel.hidden = false;
         if (updateLocation) updateHash(service.id);
-        dispatchSelection(true);
 
         if (scroll && window.matchMedia('(max-width: 860px)').matches) {
             detailPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -149,7 +141,6 @@
         detailPanel.hidden = true;
         servicesHost.replaceChildren();
         detailHost.replaceChildren();
-        dispatchSelection(false);
     };
 
     serviceAreas.forEach((area) => {

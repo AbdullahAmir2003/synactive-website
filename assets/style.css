@@ -762,7 +762,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-browser-area:focus-visible,
 .service-browser-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .service-browser-count { flex: 0 0 auto; color: var(--muted); font-size: .72rem; font-weight: 500; }
-.service-browser-detail { isolation: isolate; max-height: 72vh; overflow-y: auto; }
+.service-browser-detail { max-height: 72vh; overflow-y: auto; }
 .service-browser-service-title {
     margin: 0 0 1rem;
     color: var(--white);
@@ -776,19 +776,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-browser-detail-content .service-duration { color: var(--accent); border-color: var(--tile-border); background: var(--accent-wash); }
 .service-browser-detail-content .week-pill strong { color: var(--ink); background: var(--accent); }
 .service-browser-detail-content .note { color: var(--muted); border-left-color: var(--accent); background: var(--accent-wash); }
-.service-browser-detail .service-visual {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    width: auto;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    border-radius: inherit;
-    opacity: .36;
-}
-.service-browser-detail .service-visual::before,
-.service-browser-detail .service-visual::after { opacity: .45; }
 .service-experience .service-browser-detail { grid-column: 3; }
 .service-experience .service-browser-list { grid-column: 2; }
 .service-experience .service-browser-areas { grid-column: 1; }
