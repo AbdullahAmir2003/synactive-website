@@ -810,18 +810,20 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .service-browser-detail-content.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
 .service-browser-title-row {
-    display: grid;
-    grid-template-columns: max-content minmax(0,1fr);
-    align-items: center;
+    display: flex;
+    align-items: flex-start;
     gap: .75rem;
     margin-bottom: 1rem;
 }
 .service-browser-service-title {
+    min-width: 0;
+    flex: 0 1 auto;
     margin: 0;
     color: var(--accent);
     font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.2 var(--font-display);
     letter-spacing: -.02em;
 }
+.service-browser-title-row .service-duration { flex: 0 0 auto; white-space: nowrap; }
 .service-browser-detail-content .service-detail-head { grid-template-columns: minmax(0,1fr); }
 .service-browser-detail-content .service-summary {
     max-width: 800px;
