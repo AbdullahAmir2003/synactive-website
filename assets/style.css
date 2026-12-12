@@ -1072,6 +1072,12 @@ footer {
     background: var(--ink);
     border-top: 1px solid var(--line);
 }
+body.page-about .page-hero,
+body.page-process .page-hero,
+body.page-about > footer,
+body.page-process > footer,
+body.page-about .footer-bottom,
+body.page-process .footer-bottom { border-color: var(--ink); }
 .footer-content {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
