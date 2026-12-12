@@ -154,8 +154,8 @@
         const serviceHead = copiedContent.find((child) => child.matches('.service-detail-head'));
         const duration = serviceHead?.querySelector('.service-duration');
         duration?.remove();
-        if (duration) titleRow.append(duration);
         titleRow.append(title);
+        if (duration) titleRow.append(duration);
         detailHost.replaceChildren(titleRow, ...copiedContent);
 
         detailPanel.setAttribute('aria-labelledby', title.id);
