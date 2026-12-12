@@ -811,6 +811,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-browser-detail-content.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
 .service-browser-title-row {
     display: flex;
+    flex-wrap: nowrap;
     align-items: flex-start;
     gap: .75rem;
     margin-bottom: 1rem;
@@ -906,6 +907,13 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     .service-browser-area,
     .service-browser-option { padding: 18px 0; }
     .service-browser-detail-content .service-detail-head { grid-template-columns: minmax(0,1fr); }
+}
+@media (min-width: 901px) {
+    .service-browser { grid-template-columns: minmax(0,.72fr) minmax(0,.92fr) minmax(0,1.6fr); }
+    .service-browser-panel { padding: clamp(1.25rem, 2vw, 2rem); }
+    .service-browser-title-row { gap: .5rem; }
+    .service-browser-service-title { font-size: clamp(1.125rem, 1.5vw, 1.4rem); }
+    .service-browser-title-row .service-duration { padding: .3rem .5rem; font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .service-browser,
