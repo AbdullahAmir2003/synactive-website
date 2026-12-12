@@ -68,10 +68,12 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     width: 100%;
     min-height: var(--header-height);
     padding: 0 clamp(1rem, 4vw, 3.25rem);
-    background: rgba(0, 0, 0, .92);
-    backdrop-filter: blur(18px);
+    background: transparent;
+    border-bottom: 0;
+    backdrop-filter: none;
     transition: transform .28s ease;
 }
+.home-page .main-header { position: fixed; }
 .main-header.is-collapsed { transform: translateY(-105%); }
 .header-content {
     width: min(100%, var(--content-width));
@@ -301,6 +303,13 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     border-bottom: 1px solid var(--line);
 }
 .hero { border-bottom: 0; }
+.hero.has-hero-video {
+    display: flex;
+    align-items: center;
+    min-height: min(100vh, 900px);
+    min-height: min(100svh, 900px);
+    padding-top: calc(var(--header-height) + 2rem);
+}
 .hero::after,
 .page-hero::after {
     position: absolute;
@@ -343,7 +352,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     z-index: 1;
     background:
         linear-gradient(90deg, rgba(0, 0, 0, .76) 0%, rgba(0, 0, 0, .48) 52%, rgba(0, 0, 0, .18) 100%),
-        linear-gradient(0deg, rgba(0, 0, 0, .35), transparent 55%);
+        linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .92) 8%, rgba(0, 0, 0, .45) 35%, transparent 62%);
     animation: none;
 }
 .hero-light-curtain {
@@ -370,7 +379,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     from { transform: translate3d(-2%, -1%, 0) scale(1); }
     to { transform: translate3d(2%, 2%, 0) scale(1.06); }
 }
-.hero-inner,
 .hero-inner,
 .page-hero-inner { position: relative; z-index: 2; width: min(calc(100% - 2.5rem), var(--content-width)); margin: 0 auto; }
 .hero h1,
@@ -1181,8 +1189,8 @@ main[style*="max-width: 800px"] > div[style*="background: #0a1527"] p { color: v
         gap: .3rem;
         width: min(22rem, calc(100vw - 2rem));
         padding: .55rem;
-        background: linear-gradient(145deg, #121a1b, #080b0c 72%);
-        border: 1px solid rgba(164, 183, 178, .18);
+        background: linear-gradient(145deg, rgba(10, 38, 38, .97), rgba(4, 16, 17, .96) 72%);
+        border: 1px solid rgba(82, 216, 191, .28);
         border-radius: 16px;
         box-shadow: 0 18px 42px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.035);
         z-index: 1100;
