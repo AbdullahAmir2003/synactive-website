@@ -12,7 +12,7 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const serviceLines = Array.from(document.querySelectorAll('.service-line-collapsible'));
     const serviceList = document.querySelector('.service-line-list');
-    const colors = ['#078e82', '#20b49f', '#52d8bf', '#a7f5e5'];
+    const colors = ['#8c7900', '#b9a700', '#EEFE00', '#fff37a'];
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
@@ -120,8 +120,8 @@
         context.arc(cx, cy, radius * 0.99, 0, Math.PI * 2);
         context.clip();
         const haze = context.createRadialGradient(cx, cy + radius * 0.62, 0, cx, cy + radius * 0.28, radius * 1.2);
-        haze.addColorStop(0, 'rgba(25, 173, 151, .17)');
-        haze.addColorStop(0.58, 'rgba(14, 111, 102, .09)');
+        haze.addColorStop(0, 'rgba(238, 254, 0, .17)');
+        haze.addColorStop(0.58, 'rgba(151, 139, 0, .09)');
         haze.addColorStop(1, 'rgba(0, 0, 0, 0)');
         context.fillStyle = haze;
         context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
@@ -147,14 +147,14 @@
         context.lineCap = 'round';
         context.lineJoin = 'round';
         drawRingPath(cx, cy, radius, radius * (0.02 + energy * 0.014), 0);
-        context.strokeStyle = 'rgba(7, 142, 130, .34)';
+        context.strokeStyle = 'rgba(238, 254, 0, .34)';
         context.lineWidth = radius * 0.12;
-        context.shadowColor = '#20b49f';
+        context.shadowColor = '#EEFE00';
         context.shadowBlur = radius * (0.22 + energy * 0.12);
         context.stroke();
 
         drawRingPath(cx, cy, radius, radius * 0.018, 1.2);
-        context.strokeStyle = 'rgba(32, 180, 159, .42)';
+        context.strokeStyle = 'rgba(238, 254, 0, .42)';
         context.lineWidth = radius * 0.045;
         context.shadowBlur = radius * 0.08;
         context.stroke();
@@ -162,14 +162,14 @@
         for (let strand = 0; strand < 4; strand += 1) {
             drawRingPath(cx, cy, radius + (strand - 1.5) * radius * 0.006, radius * (0.006 + strand * 0.0015), strand * 1.8);
             context.globalAlpha = 0.28 + strand * 0.12;
-            context.strokeStyle = strand === 3 ? '#a7f5e5' : '#52d8bf';
+            context.strokeStyle = strand === 3 ? '#fff37a' : '#EEFE00';
             context.lineWidth = Math.max(1, radius * (strand === 3 ? 0.004 : 0.006));
             context.shadowBlur = radius * 0.035;
             context.stroke();
         }
 
         context.globalAlpha = 0.45 + energy * 0.3;
-        context.strokeStyle = '#baf9ed';
+        context.strokeStyle = '#fffbb0';
         context.lineWidth = Math.max(1, radius * 0.0025);
         context.shadowBlur = radius * 0.045;
         context.beginPath();
@@ -179,7 +179,7 @@
         for (let arc = 0; arc < 3; arc += 1) {
             const start = -Math.PI / 2 + time * (0.6 + arc * 0.1) + arc * 2.1;
             context.globalAlpha = 0.28 + energy * 0.32;
-            context.strokeStyle = arc === 1 ? '#a7f5e5' : '#52d8bf';
+            context.strokeStyle = arc === 1 ? '#fff37a' : '#EEFE00';
             context.lineWidth = Math.max(1.5, radius * 0.009);
             context.shadowBlur = radius * 0.09;
             context.beginPath();
