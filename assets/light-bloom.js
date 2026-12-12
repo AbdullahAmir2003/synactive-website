@@ -2,7 +2,8 @@
     const root = document.querySelector('[data-light-bloom]');
     const stage = root?.closest('.site-ending');
     const canvas = root?.querySelector('canvas');
-    const explore = stage?.querySelector('.explore-section');
+    const exploreSections = Array.from(stage?.querySelectorAll('.explore-section') || []);
+    const getExploreSection = () => stage?.querySelector('.page-view.is-active .explore-section');
     const footer = stage?.querySelector('footer');
     if (!root || !stage || !canvas || !footer) return;
 
@@ -155,7 +156,7 @@
     let isVisible = true;
 
     const resize = () => {
-        root.style.height = `${(explore?.offsetHeight || 0) + footer.offsetHeight}px`;
+        root.style.height = `${(getExploreSection()?.offsetHeight || 0) + footer.offsetHeight}px`;
         const bounds = root.getBoundingClientRect();
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const width = Math.max(1, Math.round(bounds.width * ratio));
@@ -232,7 +233,7 @@
     let resizeObserver;
     if ('ResizeObserver' in window) {
         resizeObserver = new ResizeObserver(resize);
-        if (explore) resizeObserver.observe(explore);
+        exploreSections.forEach((section) => resizeObserver.observe(section));
         resizeObserver.observe(footer);
     } else {
         window.addEventListener('resize', resize);
@@ -249,6 +250,8 @@
     } else {
         start();
     }
+
+    window.addEventListener('site:viewchange', resize);
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();

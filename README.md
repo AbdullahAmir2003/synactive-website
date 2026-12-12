@@ -19,16 +19,16 @@ Then open `http://localhost:8000`. The site can also be opened with a static hos
 
 ## Main routes
 
-- `index.html` — homepage and full expandable service catalog
+- `index.html` — the full site in one document, with Home, Process, About, and Contact views selected by `#home`, `#process`, `#about`, and `#contact`
 - `services.html` — legacy route to the homepage service catalog
-- `process.html` — the four stage engagement process
-- `about.html` and `contact.html` — company and contact information
+- `process.html`, `about.html`, and `contact.html` — compatibility redirects to their corresponding views in `index.html`
 
-The four service line sections and all 16 service dropdowns appear together on the homepage. Each line spans the page on the shared black background, without an outer card. The homepage hero uses a WebGL light curtain in Synactive teal, with a CSS fallback when WebGL is unavailable and no WebGL motion when reduced motion is requested. Legacy standalone service URLs redirect to their matching service cards on `index.html`, while blog and article URLs redirect to the homepage. The contact forms submit to the existing Formspree endpoint.
+The four service line sections and all 16 service dropdowns appear together on the homepage. Each line spans the page on the shared black background, without an outer card. Internal navigation switches views in place without reloading the document; direct links and browser history remain supported. The homepage hero uses a WebGL light curtain in Synactive teal, with a CSS fallback when WebGL is unavailable and no WebGL motion when reduced motion is requested. Legacy standalone service URLs redirect to their matching service cards on `index.html`, while blog and article URLs redirect to the homepage. The contact forms submit to the existing Formspree endpoint.
 
 ## Shared assets
 
 - `assets/style.css` — shared responsive design system and legacy page styling
+- `assets/page-router.js` — hash-based view routing and compatibility with legacy page and service links
 - `assets/site.js` — accessible mobile navigation, service-interest preselection, card spotlights, and nested service-line disclosures
 - `assets/light-curtain.js` — interactive, reduced-motion-aware WebGL hero effect
 - `assets/light-bloom.js` — responsive WebGL Light Bloom across the homepage closing section and footer

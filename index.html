@@ -11,20 +11,22 @@
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="main-header">
+<header class="main-header">
     <div class="header-content">
-      <a href="index.html" class="brand-logo" aria-label="Synactive home"><img src="synactive-logo.png" alt="Synactive" class="logo-icon"></a>
+      <a href="#home" class="brand-logo" aria-label="Synactive home" data-view-link="home"><img src="synactive-logo.png" alt="Synactive" class="logo-icon"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="process.html">Our process</a>
-        <a href="about.html">About</a>
-        <a href="contact.html" class="nav-cta">Talk to our team</a>
+        <a href="#home" data-view-link="home" aria-current="page">Home</a>
+        <a href="#process" data-view-link="process">Our process</a>
+        <a href="#about" data-view-link="about">About</a>
+        <a href="#contact" class="nav-cta" data-view-link="contact">Talk to our team</a>
       </nav>
     </div>
   </header>
   <div class="site-ending">
-  <main id="main" class="site-main">
+    <main id="main" class="site-main">
+    <div id="home" class="page-view is-active" data-page-view="home" data-page-title="Synactive | Security that moves with your business" data-page-description="Security testing, governance, SOC implementation, and cybersecurity advice for organizations building with confidence." data-body-class="home-page">
+
     <section class="hero has-hero-video">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
         <source src="assets/synactive-hero.mp4" type="video/mp4">
@@ -190,25 +192,175 @@
           <p>Learn about our engagement process and the principles behind our approach.</p>
         </div>
         <div class="explore-actions">
-          <a class="btn btn-primary" href="process.html">Our process</a>
-          <a class="btn btn-primary" href="about.html">Meet Synactive</a>
+          <a class="btn btn-primary" href="#process">Our process</a>
+          <a class="btn btn-primary" href="#about">Meet Synactive</a>
         </div>
       </div>
     </section>
-  </main>
-  <footer>
+    </div>
+    <div id="process" class="page-view" data-page-view="process" data-page-title="Our process | Synactive" data-page-description="Learn how Synactive scopes, delivers, and communicates practical cybersecurity engagements." data-body-class="page-process">
+
+    <section class="page-hero">
+      <div class="hero-light-curtain" data-light-curtain aria-hidden="true"><canvas></canvas></div>
+      <div class="page-hero-inner">
+        <span class="eyebrow">Our process</span>
+        <h1>A clear process from <em>start to finish.</em></h1>
+        <p class="subhead">A focused, collaborative approach keeps each engagement useful to the people responsible for acting on its results.</p>
+      </div>
+    </section>
+    <section class="section section--soft" id="four-practical-steps">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Four practical steps</span>
+          <h2>Good security work starts with shared context.</h2>
+          <p>We align on what matters before work begins, keep delivery scoped, and make the result useful to the people responsible for acting on it.</p>
+        </div>
+        <div class="process-showcase">
+          <div class="process-step-list">
+            <article class="service-card-new"><span class="line-count">01 / Align</span><h3>Understand your context</h3><p>Kickoff conversations and information requests shape the engagement around your business, systems, and objectives.</p></article>
+            <article class="service-card-new"><span class="line-count">02 / Assess</span><h3>Work to an agreed scope</h3><p>We agree on the activities, timeline, stakeholders, and project boundaries before work begins.</p></article>
+            <article class="service-card-new"><span class="line-count">03 / Explain</span><h3>Make findings actionable</h3><p>Where a service includes written deliverables, results are documented with context, impact, and recommendations.</p></article>
+            <article class="service-card-new"><span class="line-count">04 / Improve</span><h3>Focus on the next step</h3><p>Use the engagement outcome to prioritize your next security, governance, or operational improvement.</p></article>
+          </div>
+          <div class="process-cog-train" data-cog-train aria-hidden="true">
+            <canvas></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--paper explore-section">
+      <div class="container"><div class="cta-panel"><div><h2>Have a project in mind?</h2><p>We will discuss your requirements, agree on scope, and identify a practical next step.</p></div><a class="btn btn-primary" href="#contact">Start a conversation</a></div></div>
+    </section>
+    </div>
+    <div id="about" class="page-view" data-page-view="about" data-page-title="About Synactive | Practical Cybersecurity" data-page-description="Learn about Synactive&#x27;s practical approach to cybersecurity, governance, and risk." data-body-class="page-about">
+
+    <section class="page-hero">
+      <div class="hero-light-curtain" data-light-curtain aria-hidden="true"><canvas></canvas></div>
+      <div class="page-hero-inner">
+        <span class="eyebrow">About Synactive</span>
+        <h1>Make security clearer <em>and more useful.</em></h1>
+        <p class="subhead">We help organizations understand their exposure, strengthen their management systems, and make informed decisions about what to improve next.</p>
+      </div>
+    </section>
+    <section class="section"><div class="container">
+      <div class="section-heading"><span class="eyebrow">Our purpose</span><h2>Help organizations move forward with confidence.</h2><p>As technology and business needs change, security work should stay grounded in the organization's real risks and goals. Synactive brings technical assessment, management system work, and ongoing advisory together in one service portfolio.</p></div>
+      <div class="service-grid">
+        <article class="service-card-new"><span class="line-count">Our perspective</span><h3>Start with context</h3><p>Scope, business requirements, and agreed rules guide each engagement from the kickoff onward.</p></article>
+        <article class="service-card-new"><span class="line-count">Our work</span><h3>Focus on the right question</h3><p>Whether the need is an assessment, implementation, internal audit, or advisory call, the service should fit the outcome being pursued.</p></article>
+        <article class="service-card-new"><span class="line-count">Our communication</span><h3>Make outcomes understandable</h3><p>Where written deliverables are part of the service, reports and documentation explain findings and recommendations in a business context.</p></article>
+        <article class="service-card-new"><span class="line-count">Our boundary</span><h3>Be clear about scope</h3><p>Timelines, deliverables, and any service limitations are discussed as part of engagement planning.</p></article>
+      </div>
+    </div></section>
+    <section class="section credentials-section" aria-labelledby="credentials-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Certifications &amp; credentials</span>
+          <h2 id="credentials-title">Experience backed by recognized credentials.</h2>
+          <p>Our team's certifications span offensive security, management system auditing, security operations, and specialist technologies.</p>
+        </div>
+        <div class="credential-grid">
+          <figure class="credential-card"><img src="assets/certifications/cpts.png" alt="CPTS certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/crtp.avif" alt="CRTP certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ewpt.svg" alt="eWPT certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ejpt-certification.svg" alt="eJPT certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ceh.png" alt="CEH certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/iso-27001-lead-auditor.png" alt="ISO/IEC 27001 Lead Auditor badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/iso-27701-lead-auditor.png" alt="ISO/IEC 27701 Lead Auditor badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/iso-42001-lead-auditor.png" alt="ISO/IEC 42001 Lead Auditor badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/acp.png" alt="ACP certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/c3sa.png" alt="C3SA certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/cap.webp" alt="CAP certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/capt-cwse.png" alt="CAPT certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/cc-replacement.png" alt="CC certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ccep-replacement.png" alt="CCEP certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/cnsp.png" alt="CNSP certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/cpps.png" alt="CPPS certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/crta.png" alt="CRTA certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/crtom.png" alt="CRTOM certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/cscso.png" alt="CSCSO certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ctiga.png" alt="CTIGA certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/capt-cwse.png" alt="CWSE certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/drata.png" alt="Drata credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/mcrta.png" alt="MCRTA certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/oose.png" alt="OOSE certification badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/qualys-edr.png" alt="Qualys EDR credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/qualys-vmdr.png" alt="Qualys VMDR credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/schneider-plc.png" alt="Schneider PLC credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/siemens.png" alt="Siemens credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ibm-cybersecurity-analyst.jpeg" alt="IBM Cybersecurity Analyst certificate" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/ibm-data-science.png" alt="IBM Data Science certificate" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/vanta-admin.png" alt="Vanta Admin credential badge" loading="lazy" decoding="async"></figure>
+          <figure class="credential-card"><img src="assets/certifications/web-rta.png" alt="Web RTA certification badge" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section section--soft explore-section"><div class="container"><div class="cta-panel"><div><h2>Tell us what you are working toward.</h2><p>We will help you find the most relevant service line and agree on a clear starting point.</p></div><a class="btn btn-primary" href="#contact">Contact Synactive </a></div></div></section>
+    </div>
+    <div id="contact" class="page-view" data-page-view="contact" data-page-title="Contact Synactive | Start a Conversation" data-page-description="Contact Synactive to discuss cybersecurity assessment, compliance, SOC implementation, or advisory support.">
+
+    <section class="page-hero">
+      <div class="hero-light-curtain" data-light-curtain aria-hidden="true"><canvas></canvas></div>
+      <div class="page-hero-inner">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Let's talk about your <em>next step.</em></h1>
+        <p class="subhead">Tell us what you are working toward and which service you are considering. Our team will follow up to discuss the right scope.</p>
+      </div>
+    </section>
+    <section class="section section--compact">
+      <div class="contact-section" style="display:flex;flex-wrap:wrap;gap:2rem">
+        <div class="contact-info" style="flex:1;min-width:250px">
+          <span class="eyebrow">Reach the team</span>
+          <h2>Direct, useful conversation.</h2>
+          <p>Share a little context and we can discuss your requirements, timeline, and possible service fit.</p>
+          <p><strong>Email</strong><br><a href="mailto:team@synactive.co">team@synactive.co</a></p>
+          <p><strong>Location</strong><br>Remote</p>
+        </div>
+        <div class="contact-form-container" style="flex:1.5;min-width:280px">
+          <form id="contact-form" action="https://formspree.io/f/mojgnezn" method="POST" class="contact-form">
+            <input type="hidden" name="Form_Source" value="Main Contact Page">
+            <div class="form-group"><label for="contact-name">Full name</label><input id="contact-name" type="text" name="Full_Name" autocomplete="name" required></div>
+            <div class="form-row">
+              <div class="form-group"><label for="contact-email">Work email</label><input id="contact-email" type="email" name="Email" autocomplete="email" required></div>
+              <div class="form-group"><label for="contact-company">Company</label><input id="contact-company" type="text" name="Company" autocomplete="organization"></div>
+            </div>
+            <div class="form-group"><label for="service-interest">Service of interest</label>
+              <select id="service-interest" name="Service_Interest">
+                <option value="">Select a service (optional)</option>
+                <optgroup label="Red Teaming">
+                  <option>Security Awareness and Training</option><option>External Recon Assessment</option><option>External Red Team Assessment</option><option>Assumed Breach Assessment</option><option>Internal Red Team Assessment</option><option>Web Application Penetration Test</option><option>AI Red Team Assessment</option>
+                </optgroup>
+                <optgroup label="Governance, Risk and Compliance">
+                  <option>ISO/IEC 27001 Implementation</option><option>ISO/IEC 27001 Internal Audit</option><option>ISO/IEC 27701 Implementation</option><option>ISO/IEC 27701 Internal Audit</option><option>ISO/IEC 42001 Implementation</option><option>ISO/IEC 42001 Internal Audit</option><option>Toolkit Development</option>
+                </optgroup>
+                <optgroup label="Blue Teaming"><option>SOC Implementation</option></optgroup>
+                <optgroup label="Cybersecurity Consulting"><option>Cybersecurity Consulting</option></optgroup>
+              </select>
+            </div>
+            <div class="form-group"><label for="contact-message">How can we help?</label><textarea id="contact-message" name="Message" rows="5" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send inquiry </button>
+            <p class="form-note">Your message will be sent securely through our contact form provider.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+    </div>
+    </main>
+<footer>
     <div class="footer-content">
       <div class="footer-section"><h3>Synactive</h3><p>Practical cybersecurity services for organizations securing systems, managing risk, and building trust.</p></div>
-      <div class="footer-section"><h3>Services</h3><ul><li><a href="index.html#red-teaming">Red Teaming</a></li><li><a href="index.html#governance-risk-compliance">Governance, Risk &amp; Compliance</a></li><li><a href="index.html#blue-teaming">Blue Teaming</a></li><li><a href="index.html#cybersecurity-consulting">Consulting</a></li></ul></div>
-      <div class="footer-section"><h3>Explore</h3><ul><li><a href="#services">All services</a></li><li><a href="process.html">Our process</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-section"><h3>Services</h3><ul><li><a href="#red-teaming">Red Teaming</a></li><li><a href="#governance-risk-compliance">Governance, Risk &amp; Compliance</a></li><li><a href="#blue-teaming">Blue Teaming</a></li><li><a href="#cybersecurity-consulting">Consulting</a></li></ul></div>
+      <div class="footer-section"><h3>Explore</h3><ul><li><a href="#services">All services</a></li><li><a href="#process">Our process</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div class="footer-section"><h3>Contact</h3><p><a href="mailto:team@synactive.co">team@synactive.co</a></p><p>Remote</p><p><a href="https://www.linkedin.com/company/synactive-co/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></div>
     </div>
     <div class="footer-bottom"><p>© 2026 Synactive. All rights reserved.</p></div>
   </footer>
-  <div class="light-bloom" data-light-bloom aria-hidden="true"><canvas></canvas></div>
+<div class="light-bloom" data-light-bloom aria-hidden="true"><canvas></canvas></div>
   </div>
+  <script src="assets/page-router.js" defer></script>
+  <script src="assets/light-curtain.js" defer></script>
   <script src="assets/light-bloom.js" defer></script>
   <script src="assets/service-energy-ring.js" defer></script>
+  <script src="assets/cog-train.js" defer></script>
   <script src="assets/site.js" defer></script>
 </body>
 </html>
