@@ -4,7 +4,7 @@
     const canvas = root?.querySelector('canvas');
     const explore = stage?.querySelector('.explore-section');
     const footer = stage?.querySelector('footer');
-    if (!root || !stage || !canvas || !explore || !footer) return;
+    if (!root || !stage || !canvas || !footer) return;
 
     const gl = canvas.getContext('webgl', {
         alpha: false,
@@ -155,7 +155,7 @@
     let isVisible = true;
 
     const resize = () => {
-        root.style.height = `${explore.offsetHeight + footer.offsetHeight}px`;
+        root.style.height = `${(explore?.offsetHeight || 0) + footer.offsetHeight}px`;
         const bounds = root.getBoundingClientRect();
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const width = Math.max(1, Math.round(bounds.width * ratio));
@@ -232,7 +232,7 @@
     let resizeObserver;
     if ('ResizeObserver' in window) {
         resizeObserver = new ResizeObserver(resize);
-        resizeObserver.observe(explore);
+        if (explore) resizeObserver.observe(explore);
         resizeObserver.observe(footer);
     } else {
         window.addEventListener('resize', resize);
