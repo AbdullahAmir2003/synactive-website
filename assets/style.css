@@ -758,29 +758,29 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     color: #fff;
     cursor: pointer;
     text-align: left;
-    opacity: .3;
-    transition: opacity .35s cubic-bezier(.22,1,.36,1);
+    opacity: 1;
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
     font: 400 18px/1.25 var(--font-body);
     animation: service-row-in .55s cubic-bezier(.22,1,.36,1) both;
     animation-delay: calc(var(--row-index, 0) * 45ms);
 }
-.service-browser-area { grid-template-columns: 40px minmax(0,1fr) 14px; column-gap: 24px; }
-.service-browser-option { grid-template-columns: 40px minmax(0,1fr) 14px; column-gap: 24px; }
-.service-browser-area[aria-pressed="true"],
-.service-browser-option[aria-pressed="true"] { opacity: 1; }
-.service-browser-area:not([aria-pressed="true"]):hover,
-.service-browser-option:not([aria-pressed="true"]):hover { opacity: .55; }
+.service-browser-area,
+.service-browser-option { display: flex; justify-content: flex-start; gap: 12px; }
+.service-browser-area:hover,
+.service-browser-option:hover { transform: translateX(2px); }
 .service-browser-area:focus-visible,
 .service-browser-option:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .service-browser .fa-num {
+    flex: 0 0 40px;
     font: 700 12px/1 var(--font-body);
 }
 .service-browser .fa-q {
     min-width: 0;
+    flex: 0 1 auto;
     line-height: 1.25;
     letter-spacing: -.01em;
 }
-.service-browser .fa-icon { position: relative; display: inline-block; justify-self: end; width: 14px; height: 14px; }
+.service-browser .fa-icon { position: relative; display: inline-block; flex: 0 0 14px; width: 14px; height: 14px; }
 .service-browser .fa-icon .fa-v,
 .service-browser .fa-icon .fa-h {
     position: absolute;
@@ -803,6 +803,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     opacity: 0;
     transform: translateY(.45rem);
     filter: blur(8px);
+    color: #fff;
     transition:
         opacity .65s cubic-bezier(.22,1,.36,1),
         transform .65s cubic-bezier(.22,1,.36,1),
@@ -819,7 +820,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-browser-detail-content .service-summary {
     max-width: 800px;
     margin: 0;
-    color: rgba(255,255,255,.6);
+    color: #fff;
     font: 400 15px/1.55 var(--font-body);
     letter-spacing: -.005em;
 }
@@ -836,58 +837,72 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .service-browser-detail-content .service-facts p,
 .service-browser-detail-content .service-facts ul,
-.service-browser-detail-content .week-pill span { color: rgba(255,255,255,.6); }
+.service-browser-detail-content .week-pill span { color: #fff; }
 .service-browser-detail-content .service-word { opacity: 1; filter: none; transform: none; transition: none; }
 .service-browser-detail-content .service-duration {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: rgba(255,255,255,.6);
+    padding: .38rem .7rem;
+    border: 1px solid rgba(82,216,191,.2);
+    border-radius: 999px;
+    background: var(--accent-wash);
+    color: #fff;
     font: 600 12px/1.2 var(--font-body);
     text-transform: uppercase;
 }
-.service-browser-detail-content .week-pills { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 1.25rem; }
+.service-browser-detail-content .week-pills { display: grid; grid-template-columns: 1fr; gap: .65rem; margin-top: 1.25rem; }
 .service-browser-detail-content .week-pill {
     display: grid;
-    grid-template-columns: 52px minmax(0,1fr);
-    align-items: start;
-    gap: 12px;
-    padding: 14px 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    grid-template-columns: max-content minmax(0,1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 1rem;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
 }
 .service-browser-detail-content .week-pill strong {
-    display: inline;
-    flex: initial;
-    min-height: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 30px;
+    padding: .38rem .7rem;
+    background: var(--accent-wash);
+    border: 1px solid rgba(82,216,191,.2);
+    border-radius: 999px;
     box-shadow: none;
     color: var(--accent);
     font: 700 11px/1.4 var(--font-display);
+    white-space: nowrap;
+}
+.service-browser-detail-content .week-pill strong::before {
+    width: .32rem;
+    height: .55rem;
+    border: solid var(--accent);
+    border-width: 0 1.5px 1.5px 0;
+    content: '';
+    transform: translateY(-1px) rotate(45deg);
 }
 .service-browser-detail-content .week-pill strong span { color: var(--accent); }
 .service-browser-detail-content .week-pill:hover::before,
 .service-browser-detail-content .week-pill:hover::after { opacity: 0; }
 .service-browser-detail-content .note {
     margin-top: 1.25rem;
-    color: rgba(255,255,255,.6);
-    border-left: 0;
-    background: transparent;
+    padding: .85rem 1rem;
+    color: #fff;
+    border: 1px solid rgba(82,216,191,.18);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: rgba(82,216,191,.06);
 }
 @media (max-width: 900px) {
     .service-browser { grid-template-columns: minmax(0,1fr); }
     .service-browser-panel { grid-column: 1 !important; min-height: 0; padding: 32px 24px; }
     .service-browser-detail { max-height: none; min-height: 0; overflow: visible; }
-    .service-browser-area { grid-template-columns: 34px minmax(0,1fr) 14px; column-gap: 16px; }
-    .service-browser-option { grid-template-columns: 34px minmax(0,1fr) 14px; column-gap: 16px; }
+    .service-browser-area,
+    .service-browser-option { gap: 10px; }
+    .service-browser .fa-num { flex-basis: 34px; }
     .service-browser-area,
     .service-browser-option { padding: 18px 0; }
     .service-browser-detail-content .service-detail-head { grid-template-columns: minmax(0,1fr); }
