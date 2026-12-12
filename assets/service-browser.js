@@ -23,15 +23,43 @@
     const areaButtons = new Map();
     const serviceButtons = new Map();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const serviceImages = [
+        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80',
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
+        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80',
+        'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80',
+        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80',
+    ];
+    const imageLayers = Array.from(browser.querySelectorAll('[data-service-image]'));
+    let imageRequest = 0;
     let activeArea = null;
 
-    const createButton = (className, label, id) => {
+    const createButton = (className, label, id, number) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = className;
+        button.className = `${className} fa-row`;
         button.id = id;
-        button.textContent = label;
         button.setAttribute('aria-pressed', 'false');
+        button.dataset.label = label;
+
+        const numberElement = document.createElement('span');
+        numberElement.className = 'fa-num';
+        numberElement.textContent = number;
+
+        const labelElement = document.createElement('span');
+        labelElement.className = 'fa-q';
+        labelElement.textContent = label;
+
+        const icon = document.createElement('span');
+        icon.className = 'fa-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        const vertical = document.createElement('span');
+        vertical.className = 'fa-v';
+        const horizontal = document.createElement('span');
+        horizontal.className = 'fa-h';
+        icon.append(vertical, horizontal);
+
+        button.append(numberElement, labelElement, icon);
         return button;
     };
 
@@ -40,13 +68,37 @@
         element.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
     };
 
+    const updateServiceImage = (service) => {
+        if (!imageLayers.length || !service.image) return;
+        const activeLayerIndex = imageLayers.findIndex((image) => image.classList.contains('active'));
+        if (activeLayerIndex >= 0 && imageLayers[activeLayerIndex].dataset.source === service.image) return;
+
+        const nextIndex = activeLayerIndex === 0 ? 1 : 0;
+        const nextImage = imageLayers[nextIndex];
+        const request = ++imageRequest;
+        nextImage.dataset.source = service.image;
+
+        const activate = () => {
+            if (request !== imageRequest) return;
+            imageLayers.forEach((image) => image.classList.toggle('active', image === nextImage));
+        };
+
+        nextImage.onload = activate;
+        nextImage.onerror = () => {
+            if (request === imageRequest) console.error('Service image failed to load.', service.image);
+        };
+        nextImage.src = service.image;
+        if (nextImage.complete && nextImage.naturalWidth) activate();
+    };
+
+    let imageIndex = 0;
     const sourceLines = Array.from(source.querySelectorAll('.service-line-collapsible'));
-    sourceLines.forEach((line) => {
+    sourceLines.forEach((line, areaIndex) => {
         const id = line.id;
         const label = areaLabels.get(id);
         const summary = line.querySelector(':scope > .service-line-summary');
         const count = summary?.querySelector('.service-line-count')?.textContent.trim() || '';
-        const services = Array.from(line.querySelectorAll('.service-detail-collapsible')).map((service) => {
+        const services = Array.from(line.querySelectorAll('.service-detail-collapsible')).map((service, serviceIndex) => {
             const serviceId = service.id;
             const title = service.querySelector('.service-detail-summary h3')?.textContent.trim();
             const content = service.querySelector('.service-detail-content');
@@ -55,10 +107,12 @@
                 return null;
             }
 
-            const button = createButton('service-browser-option', title, serviceId);
+            const button = createButton('service-browser-option', title, serviceId, String(serviceIndex + 1).padStart(2, '0'));
             button.setAttribute('aria-label', title);
             serviceButtons.set(serviceId, button);
-            const serviceEntry = { id: serviceId, title, content, button };
+            const image = serviceImages[imageIndex % serviceImages.length];
+            imageIndex += 1;
+            const serviceEntry = { id: serviceId, title, content, button, image };
             servicesById.set(serviceId, serviceEntry);
             service.removeAttribute('id');
             servicesHost.append(button);
@@ -70,16 +124,18 @@
             return;
         }
 
-        const button = createButton('service-browser-area', label || summary.querySelector('h2')?.textContent.trim() || id, id);
+        const areaLabel = label || summary.querySelector('h2')?.textContent.trim() || id;
+        const button = createButton('service-browser-area', areaLabel, id, String(areaIndex + 1).padStart(2, '0'));
         if (count) {
             const countElement = document.createElement('span');
-            countElement.className = 'service-browser-count';
+            countElement.className = 'fa-meta';
             countElement.textContent = count;
-            button.append(countElement);
+            button.insertBefore(countElement, button.querySelector('.fa-icon'));
+            button.setAttribute('aria-label', `${areaLabel}, ${count}`);
         }
         areaButtons.set(id, button);
         areasHost.append(button);
-        serviceAreas.push({ id, label: button.firstChild.textContent.trim(), count, services, line, button });
+        serviceAreas.push({ id, label: areaLabel, count, services, line, button });
         line.removeAttribute('id');
     });
 
@@ -108,6 +164,7 @@
         if (!activeArea || !activeArea.services.includes(service)) return;
         serviceButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === service.id)));
 
+        detailHost.classList.remove('is-visible');
         const title = document.createElement('h3');
         title.className = 'service-browser-service-title';
         title.id = 'selected-service-title';
@@ -122,6 +179,8 @@
 
         detailPanel.setAttribute('aria-labelledby', title.id);
         detailPanel.hidden = false;
+        updateServiceImage(service);
+        window.requestAnimationFrame(() => detailHost.classList.add('is-visible'));
         if (updateLocation) updateHash(service.id);
 
         if (scroll && window.matchMedia('(max-width: 860px)').matches) {
