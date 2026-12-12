@@ -33,6 +33,7 @@
         button.id = id;
         button.setAttribute('aria-pressed', 'false');
         button.dataset.label = label;
+        button.style.setProperty('--row-index', String(Number(number) - 1));
 
         const numberElement = document.createElement('span');
         numberElement.className = 'fa-num';
@@ -65,7 +66,6 @@
         const id = line.id;
         const label = areaLabels.get(id);
         const summary = line.querySelector(':scope > .service-line-summary');
-        const count = summary?.querySelector('.service-line-count')?.textContent.trim() || '';
         const services = Array.from(line.querySelectorAll('.service-detail-collapsible')).map((service, serviceIndex) => {
             const serviceId = service.id;
             const title = service.querySelector('.service-detail-summary h3')?.textContent.trim();
@@ -92,16 +92,9 @@
 
         const areaLabel = label || summary.querySelector('h2')?.textContent.trim() || id;
         const button = createButton('service-browser-area', areaLabel, id, String(areaIndex + 1).padStart(2, '0'));
-        if (count) {
-            const countElement = document.createElement('span');
-            countElement.className = 'fa-meta';
-            countElement.textContent = count;
-            button.insertBefore(countElement, button.querySelector('.fa-icon'));
-            button.setAttribute('aria-label', `${areaLabel}, ${count}`);
-        }
         areaButtons.set(id, button);
         areasHost.append(button);
-        serviceAreas.push({ id, label: areaLabel, count, services, line, button });
+        serviceAreas.push({ id, label: areaLabel, services, line, button });
         line.removeAttribute('id');
     });
 
