@@ -1,8 +1,9 @@
 (() => {
     const root = document.querySelector('[data-light-curtain]');
-    const hero = root?.closest('.hero');
+    const hero = root?.closest('.hero, .page-hero');
     const canvas = root?.querySelector('canvas');
-    if (!root || !hero || !canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!root || !hero || !canvas) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const gl = canvas.getContext('webgl', {
         alpha: false,
@@ -238,6 +239,7 @@
         canvas.width = width;
         canvas.height = height;
         gl.viewport(0, 0, width, height);
+        if (reducedMotion && typeof start === 'function') start();
     };
 
     const setColor = (location, red, green, blue) => gl.uniform3f(location, red / 255, green / 255, blue / 255);
@@ -315,7 +317,8 @@
         gl.uniform1f(uniforms.spread, 0);
         gl.uniform1f(uniforms.striation, 1);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        frameId = window.requestAnimationFrame(render);
+        if (reducedMotion) isRunning = false;
+        else frameId = window.requestAnimationFrame(render);
     };
 
     const start = () => {
