@@ -32,19 +32,16 @@
             ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
             ctx.clearRect(0, 0, width, height);
 
-            const axisAngle = Math.PI * 0.75; // Upper-right toward lower-left.
-            const axisX = Math.cos(axisAngle);
-            const axisY = Math.sin(axisAngle);
+            // Fit the spine from the upper-right to lower-left hero corners at any aspect ratio.
+            const span = Math.hypot(width, height);
+            const axisX = -width / span;
+            const axisY = height / span;
+            const axisAngle = Math.atan2(axisY, axisX);
             const normalX = -axisY;
             const normalY = axisX;
-            const span = Math.min(
-                Math.hypot(width, height) * 0.88,
-                (width / Math.abs(axisX)) * 0.88,
-                (height / Math.abs(axisY)) * 0.88
-            );
             const radius = Math.min(width, height) * 0.145;
-            const centerX = width * 0.52;
-            const centerY = height * 0.51;
+            const centerX = width * 0.5;
+            const centerY = height * 0.5;
             const bars = width < 420 ? 30 : 42;
             const phase = reducedMotion.matches ? 0 : time * 0.00012;
             const barLength = Math.max(26, Math.min(width, height) * 0.155);
@@ -54,7 +51,7 @@
                 const progress = index / (bars - 1);
                 const angle = progress * Math.PI * 4.3 + phase;
                 const along = (progress - 0.5) * span;
-                const orbit = Math.cos(angle) * radius;
+                const orbit = Math.cos(angle) * radius * Math.sin(Math.PI * progress);
                 const depth = (Math.sin(angle) + 1) * 0.5;
                 const x = centerX + axisX * along + normalX * orbit;
                 const y = centerY + axisY * along + normalY * orbit;
