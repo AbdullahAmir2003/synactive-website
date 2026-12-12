@@ -245,18 +245,11 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .section-heading p { max-width: 660px; margin: 0; color: var(--muted); font-size: 1.05rem; }
 .section--paper .section-heading p { color: var(--muted); }
 .credentials-section { background: #000; }
-.credential-group + .credential-group { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.credential-group > h3 {
-    margin: 0 0 1rem;
-    color: var(--white);
-    font: 700 clamp(1.15rem, 2.5vw, 1.45rem)/1.3 var(--font-display);
-}
 .credential-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: .85rem;
 }
-.credential-grid--featured { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .credential-card {
     display: flex;
     min-width: 0;
