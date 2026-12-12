@@ -244,6 +244,43 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .section--paper .section-heading h2 { color: var(--white); }
 .section-heading p { max-width: 660px; margin: 0; color: var(--muted); font-size: 1.05rem; }
 .section--paper .section-heading p { color: var(--muted); }
+.credentials-section { background: #000; }
+.credential-group + .credential-group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.credential-group > h3 {
+    margin: 0 0 1rem;
+    color: var(--white);
+    font: 700 clamp(1.15rem, 2.5vw, 1.45rem)/1.3 var(--font-display);
+}
+.credential-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: .85rem;
+}
+.credential-grid--featured { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.credential-card {
+    display: flex;
+    min-width: 0;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    margin: 0;
+    padding: 1rem .5rem;
+    text-align: center;
+}
+.credential-card img {
+    display: block;
+    width: 100%;
+    height: 108px;
+    object-fit: contain;
+}
+.credential-card figcaption {
+    color: var(--text);
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
 #services.section { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .section.explore-section {
     position: relative;
@@ -1211,6 +1248,9 @@ main[style*="max-width: 800px"] > div[style*="background: #0a1527"] p { color: v
     .logo-icon { height: 34px; }
     .container, .narrow-container, .hero-inner, .page-hero-inner, .hero-content { width: min(calc(100% - 2rem), var(--content-width)); }
     .hero, .page-hero { padding: 4.5rem 0 3.75rem; }
+    .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .credential-card { min-height: 150px; padding: .8rem; }
+    .credential-card img { height: 96px; }
     .liquid-sculpture { background: radial-gradient(ellipse at 70% 44%, rgba(13, 118, 102, .12), transparent 48%); }
     .liquid-sculpture canvas { opacity: .58; }
     .hero h1, .hero-content h1, .page-hero h1 { font-size: clamp(2.45rem, 12vw, 4rem); }
