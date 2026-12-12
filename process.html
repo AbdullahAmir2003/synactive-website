@@ -40,15 +40,52 @@
           <h2>Good security work starts with shared context.</h2>
           <p>We align on what matters before work begins, keep delivery scoped, and make the result useful to the people responsible for acting on it.</p>
         </div>
-        <div class="process-showcase">
-          <div class="process-cog-train" data-cog-train aria-hidden="true">
-            <canvas></canvas>
+        <div class="process-orbit-showcase" data-process-orbit>
+          <div class="process-orbit-stage" aria-label="Select a step in our process">
+            <div class="process-orbit-ring" aria-hidden="true"></div>
+            <div class="process-orbit-center" aria-hidden="true">
+              <span class="process-orbit-center__glow"></span>
+              <span class="process-orbit-center__label">Synactive</span>
+              <span class="process-orbit-center__caption">A shared process</span>
+            </div>
+            <button class="process-orbit-node is-active" type="button" data-process-step="0" aria-controls="process-step-detail-1" aria-pressed="true" aria-label="Show step 1: Understand your context">
+              <span class="process-orbit-node__number">01</span>
+              <span class="process-orbit-node__title">Understand your context</span>
+            </button>
+            <button class="process-orbit-node" type="button" data-process-step="1" aria-controls="process-step-detail-2" aria-pressed="false" aria-label="Show step 2: Work to an agreed scope">
+              <span class="process-orbit-node__number">02</span>
+              <span class="process-orbit-node__title">Agree on scope</span>
+            </button>
+            <button class="process-orbit-node" type="button" data-process-step="2" aria-controls="process-step-detail-3" aria-pressed="false" aria-label="Show step 3: Make findings actionable">
+              <span class="process-orbit-node__number">03</span>
+              <span class="process-orbit-node__title">Make findings actionable</span>
+            </button>
+            <button class="process-orbit-node" type="button" data-process-step="3" aria-controls="process-step-detail-4" aria-pressed="false" aria-label="Show step 4: Focus on the next step">
+              <span class="process-orbit-node__number">04</span>
+              <span class="process-orbit-node__title">Focus on the next step</span>
+            </button>
           </div>
-          <div class="process-step-list">
-            <article class="service-card-new"><span class="line-count">01 / Align</span><h3>Understand your context</h3><p>Kickoff conversations and information requests shape the engagement around your business, systems, and objectives.</p></article>
-            <article class="service-card-new"><span class="line-count">02 / Assess</span><h3>Work to an agreed scope</h3><p>We agree on the activities, timeline, stakeholders, and project boundaries before work begins.</p></article>
-            <article class="service-card-new"><span class="line-count">03 / Explain</span><h3>Make findings actionable</h3><p>Where a service includes written deliverables, results are documented with context, impact, and recommendations.</p></article>
-            <article class="service-card-new"><span class="line-count">04 / Improve</span><h3>Focus on the next step</h3><p>Use the engagement outcome to prioritize your next security, governance, or operational improvement.</p></article>
+          <div class="process-orbit-panels" aria-live="polite">
+            <article class="process-orbit-panel is-active" id="process-step-detail-1">
+              <span class="line-count">01 / Align</span>
+              <h3>Understand your context</h3>
+              <p>Kickoff conversations and information requests shape the engagement around your business, systems, and objectives.</p>
+            </article>
+            <article class="process-orbit-panel" id="process-step-detail-2">
+              <span class="line-count">02 / Assess</span>
+              <h3>Work to an agreed scope</h3>
+              <p>We agree on the activities, timeline, stakeholders, and project boundaries before work begins.</p>
+            </article>
+            <article class="process-orbit-panel" id="process-step-detail-3">
+              <span class="line-count">03 / Explain</span>
+              <h3>Make findings actionable</h3>
+              <p>Where a service includes written deliverables, results are documented with context, impact, and recommendations.</p>
+            </article>
+            <article class="process-orbit-panel" id="process-step-detail-4">
+              <span class="line-count">04 / Improve</span>
+              <h3>Focus on the next step</h3>
+              <p>Use the engagement outcome to prioritize your next security, governance, or operational improvement.</p>
+            </article>
           </div>
         </div>
       </div>
@@ -71,6 +108,6 @@
   <script src="assets/light-curtain.js" defer></script>
   <script src="assets/light-bloom.js" defer></script>
   <script src="assets/site.js" defer></script>
-  <script src="assets/cog-train.js" defer></script>
+  <script src="assets/process-orbit.js" defer></script>
 </body>
 </html>
