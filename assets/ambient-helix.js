@@ -11,7 +11,7 @@
             return null;
         }
 
-        const accent = getComputedStyle(host).getPropertyValue('--accent').trim() || '#52d8bf';
+        const accent = '#EEFE00';
         const state = {
             host,
             canvas,
@@ -63,16 +63,16 @@
                 ctx.rotate(axisAngle + Math.sin(angle) * 0.32);
                 ctx.scale(scale, scale);
                 ctx.globalAlpha = alpha;
-                ctx.shadowColor = depth > 0.52 ? accent : 'rgba(210, 242, 238, .6)';
+                ctx.shadowColor = depth > 0.52 ? accent : 'rgba(255, 243, 122, .6)';
                 ctx.shadowBlur = 12 + depth * 18;
 
                 const metal = ctx.createLinearGradient(0, -barHeight, 0, barHeight);
-                metal.addColorStop(0, '#ffffff');
-                metal.addColorStop(0.13, '#b7ded8');
-                metal.addColorStop(0.34, '#f0fffc');
-                metal.addColorStop(0.55, '#244247');
+                metal.addColorStop(0, '#fffbb0');
+                metal.addColorStop(0.13, '#d7c936');
+                metal.addColorStop(0.34, '#fff37a');
+                metal.addColorStop(0.55, '#514908');
                 metal.addColorStop(0.78, accent);
-                metal.addColorStop(1, '#365d5b');
+                metal.addColorStop(1, '#756800');
 
                 ctx.fillStyle = metal;
                 ctx.beginPath();
@@ -80,7 +80,7 @@
                 ctx.fill();
 
                 ctx.shadowBlur = 0;
-                ctx.strokeStyle = 'rgba(248, 255, 254, .82)';
+                ctx.strokeStyle = 'rgba(255, 250, 190, .82)';
                 ctx.lineWidth = 0.7;
                 ctx.beginPath();
                 ctx.moveTo(-barLength * 0.42, -barHeight * 0.18);

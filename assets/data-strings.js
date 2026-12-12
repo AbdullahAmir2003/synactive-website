@@ -8,7 +8,7 @@
   const DRAW_IN = true;
   const DRAW_DURATION = 3;
   const FLOW_SPEED = 10;
-  const DOT_COLOR = "#d9f9f2";
+  const DOT_COLOR = "#fff37a";
   const SPRING_STIFFNESS = 70;
   const SPRING_DAMPING = 9;
   const REPEL_RADIUS = 130;
@@ -49,8 +49,8 @@
     const y1 = s.pts[(i + 1) * 2 + 1] + s.off[(i + 1) * 2 + 1];
     return [x0 + (x1 - x0) * frac, y0 + (y1 - y0) * frac];
   }
-  const DEFAULT_PALETTE = ["#52d8bf", "#38bca6", "#9aeadd", "#d9f9f2"];
-  const COMET_PALETTE = ["#52d8bf", "#38bca6", "#9aeadd", "#d9f9f2"];
+  const DEFAULT_PALETTE = ["#EEFE00", "#f7d600", "#fff37a", "#d2a900"];
+  const COMET_PALETTE = ["#EEFE00", "#f7d600", "#fff37a", "#d2a900"];
   function buildModel(width, height, props) {
     const {
       orientation,
@@ -161,7 +161,7 @@
     const {
       orientation = "down",
       colorMode = "flow",
-      palette = ["#52d8bf", "#38bca6", "#9aeadd", "#d9f9f2"],
+      palette = ["#EEFE00", "#f7d600", "#fff37a", "#d2a900"],
       background = "transparent",
       strands = 2e3,
       focus = 100,
@@ -473,7 +473,7 @@
   DataStrings.displayName = "Data Strings";
   function mountDataStrings(host) {
     const cleanup = DataStrings(host, {
-      palette: ["#52d8bf", "#38bca6", "#9aeadd", "#d9f9f2"],
+      palette: ["#EEFE00", "#f7d600", "#fff37a", "#d2a900"],
       background: "transparent"
     });
     return () => {

@@ -1140,6 +1140,16 @@ body.page-about > footer,
 body.page-process > footer,
 body.page-about .footer-bottom,
 body.page-process .footer-bottom { border-color: var(--ink); }
+body.page-about .page-hero,
+body.page-process .page-hero {
+    background: #000;
+}
+body.page-about .helix-art,
+body.page-process .helix-art {
+    background: transparent;
+}
+body.page-about .helix-art::before,
+body.page-process .helix-art::before { background: radial-gradient(ellipse, rgba(238, 254, 0, .2), transparent 68%); }
 .process-showcase {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
