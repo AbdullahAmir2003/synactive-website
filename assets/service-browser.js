@@ -23,16 +23,8 @@
     const areaButtons = new Map();
     const serviceButtons = new Map();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const serviceImages = [
-        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80',
-        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
-        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80',
-        'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80',
-        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80',
-    ];
-    const imageLayers = Array.from(browser.querySelectorAll('[data-service-image]'));
-    let imageRequest = 0;
     let activeArea = null;
+    let activeService = null;
 
     const createButton = (className, label, id, number) => {
         const button = document.createElement('button');
@@ -68,30 +60,6 @@
         element.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
     };
 
-    const updateServiceImage = (service) => {
-        if (!imageLayers.length || !service.image) return;
-        const activeLayerIndex = imageLayers.findIndex((image) => image.classList.contains('active'));
-        if (activeLayerIndex >= 0 && imageLayers[activeLayerIndex].dataset.source === service.image) return;
-
-        const nextIndex = activeLayerIndex === 0 ? 1 : 0;
-        const nextImage = imageLayers[nextIndex];
-        const request = ++imageRequest;
-        nextImage.dataset.source = service.image;
-
-        const activate = () => {
-            if (request !== imageRequest) return;
-            imageLayers.forEach((image) => image.classList.toggle('active', image === nextImage));
-        };
-
-        nextImage.onload = activate;
-        nextImage.onerror = () => {
-            if (request === imageRequest) console.error('Service image failed to load.', service.image);
-        };
-        nextImage.src = service.image;
-        if (nextImage.complete && nextImage.naturalWidth) activate();
-    };
-
-    let imageIndex = 0;
     const sourceLines = Array.from(source.querySelectorAll('.service-line-collapsible'));
     sourceLines.forEach((line, areaIndex) => {
         const id = line.id;
@@ -110,9 +78,7 @@
             const button = createButton('service-browser-option', title, serviceId, String(serviceIndex + 1).padStart(2, '0'));
             button.setAttribute('aria-label', title);
             serviceButtons.set(serviceId, button);
-            const image = serviceImages[imageIndex % serviceImages.length];
-            imageIndex += 1;
-            const serviceEntry = { id: serviceId, title, content, button, image };
+            const serviceEntry = { id: serviceId, title, content, button };
             servicesById.set(serviceId, serviceEntry);
             service.removeAttribute('id');
             servicesHost.append(button);
@@ -151,10 +117,14 @@
 
     const selectArea = (area, { updateLocation = false } = {}) => {
         activeArea = area;
+        activeService = null;
         areaButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === area.id)));
         servicesHost.replaceChildren(...area.services.map((service) => service.button));
         servicesPanel.hidden = false;
         detailPanel.hidden = true;
+        browser.classList.add('has-service');
+        browser.classList.remove('has-detail');
+        detailHost.classList.remove('is-visible');
         detailHost.replaceChildren();
         serviceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
         if (updateLocation) updateHash(area.id);
@@ -162,6 +132,18 @@
 
     const selectService = (service, { updateLocation = false, scroll = false } = {}) => {
         if (!activeArea || !activeArea.services.includes(service)) return;
+        if (activeService?.id === service.id && !detailPanel.hidden) {
+            activeService.button.setAttribute('aria-pressed', 'false');
+            activeService = null;
+            detailPanel.hidden = true;
+            browser.classList.remove('has-detail');
+            detailHost.classList.remove('is-visible');
+            detailHost.replaceChildren();
+            if (updateLocation) updateHash(activeArea.id);
+            return;
+        }
+
+        activeService = service;
         serviceButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === service.id)));
 
         detailHost.classList.remove('is-visible');
@@ -179,7 +161,7 @@
 
         detailPanel.setAttribute('aria-labelledby', title.id);
         detailPanel.hidden = false;
-        updateServiceImage(service);
+        browser.classList.add('has-detail');
         window.requestAnimationFrame(() => detailHost.classList.add('is-visible'));
         if (updateLocation) updateHash(service.id);
 
@@ -188,23 +170,30 @@
         }
     };
 
-    const selectAreaWithDefaultService = (area, { updateLocation = false, scroll = false } = {}) => {
-        selectArea(area, { updateLocation });
-        selectService(area.services[0], { scroll });
-    };
-
     const reset = () => {
         activeArea = null;
+        activeService = null;
         areaButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+        serviceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
         servicesPanel.hidden = true;
         detailPanel.hidden = true;
+        browser.classList.remove('has-service', 'has-detail');
         servicesHost.replaceChildren();
+        detailHost.classList.remove('is-visible');
         detailHost.replaceChildren();
     };
 
     serviceAreas.forEach((area) => {
         area.button.addEventListener('click', () => {
-            selectAreaWithDefaultService(area, { updateLocation: true, scroll: true });
+            if (activeArea?.id === area.id && !servicesPanel.hidden) {
+                reset();
+                updateHash('services');
+                return;
+            }
+            selectArea(area, { updateLocation: true });
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                servicesPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+            }
         });
     });
 
@@ -228,12 +217,7 @@
 
         const area = serviceAreas.find((candidate) => candidate.id === id);
         if (area) {
-            selectAreaWithDefaultService(area, { scroll: true });
-            return;
-        }
-
-        if (!id || id === 'home' || id === 'services') {
-            selectAreaWithDefaultService(serviceAreas[0]);
+            selectArea(area);
             return;
         }
 
