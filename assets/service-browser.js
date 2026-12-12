@@ -88,18 +88,12 @@
         return;
     }
 
-    const dispatchSelection = (selected) => {
-        browser.dispatchEvent(new CustomEvent('service:selectionchange', {
-            detail: { selected },
-        }));
-    };
-
     const updateHash = (id) => {
         const nextHash = `#${id}`;
         if (window.location.hash !== nextHash) window.history.pushState({ serviceBrowser: true }, '', nextHash);
     };
 
-    const selectArea = (area, { updateLocation = false, scroll = false } = {}) => {
+    const selectArea = (area, { updateLocation = false } = {}) => {
         activeArea = area;
         areaButtons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === area.id)));
         servicesHost.replaceChildren(...area.services.map((service) => service.button));
@@ -108,11 +102,6 @@
         detailHost.replaceChildren();
         serviceButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
         if (updateLocation) updateHash(area.id);
-        dispatchSelection(false);
-
-        if (scroll && window.matchMedia('(max-width: 860px)').matches) {
-            servicesPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
-        }
     };
 
     const selectService = (service, { updateLocation = false, scroll = false } = {}) => {
@@ -134,11 +123,15 @@
         detailPanel.setAttribute('aria-labelledby', title.id);
         detailPanel.hidden = false;
         if (updateLocation) updateHash(service.id);
-        dispatchSelection(true);
 
         if (scroll && window.matchMedia('(max-width: 860px)').matches) {
             detailPanel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
         }
+    };
+
+    const selectAreaWithDefaultService = (area, { updateLocation = false, scroll = false } = {}) => {
+        selectArea(area, { updateLocation });
+        selectService(area.services[0], { scroll });
     };
 
     const reset = () => {
@@ -148,12 +141,11 @@
         detailPanel.hidden = true;
         servicesHost.replaceChildren();
         detailHost.replaceChildren();
-        dispatchSelection(false);
     };
 
     serviceAreas.forEach((area) => {
         area.button.addEventListener('click', () => {
-            selectArea(area, { updateLocation: true, scroll: true });
+            selectAreaWithDefaultService(area, { updateLocation: true, scroll: true });
         });
     });
 
@@ -170,20 +162,26 @@
         if (service) {
             const area = serviceAreas.find((candidate) => candidate.services.includes(service));
             if (!area) return reset();
-            selectArea(area, { scroll: true });
+            selectArea(area);
             selectService(service, { scroll: true });
             return;
         }
 
         const area = serviceAreas.find((candidate) => candidate.id === id);
-        if (area) selectArea(area, { scroll: true });
-        else reset();
+        if (area) {
+            selectAreaWithDefaultService(area, { scroll: true });
+            return;
+        }
+
+        if (!id || id === 'home' || id === 'services') {
+            selectAreaWithDefaultService(serviceAreas[0]);
+            return;
+        }
+
+        reset();
     };
 
     window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('hashchange', syncFromLocation);
-    window.addEventListener('site:viewchange', (event) => {
-        if (event.detail?.page !== 'home') dispatchSelection(false);
-    });
     syncFromLocation();
 })();
