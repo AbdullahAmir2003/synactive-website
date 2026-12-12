@@ -704,7 +704,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     background: #000;
     transition: grid-template-columns .65s cubic-bezier(.22,1,.36,1);
 }
-.service-browser:not(.has-service) .service-browser-areas { grid-column: 1 / -1; }
+.service-browser:not(.has-service) .service-browser-areas { grid-column: 1; }
 .service-browser.has-service:not(.has-detail) .service-browser-list { grid-column: 2; }
 .service-browser.has-detail .service-browser-areas { grid-column: 1; }
 .service-browser.has-detail .service-browser-list { grid-column: 2; }
@@ -811,7 +811,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .service-browser-detail-content.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
 .service-browser-service-title {
     margin: 0 0 1rem;
-    color: #fff;
+    color: var(--accent);
     font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.2 var(--font-display);
     letter-spacing: -.02em;
 }
@@ -831,7 +831,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     border-top: 0;
 }
 .service-browser-detail-content .service-facts h4 {
-    color: #fff;
+    color: var(--accent);
     font: 700 12px/1.2 var(--font-display);
 }
 .service-browser-detail-content .service-facts p,

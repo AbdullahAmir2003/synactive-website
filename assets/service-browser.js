@@ -13,10 +13,10 @@
     }
 
     const areaLabels = new Map([
-        ['red-teaming', 'Red teaming'],
-        ['governance-risk-compliance', 'GRC'],
-        ['blue-teaming', 'BT'],
-        ['cybersecurity-consulting', 'Cyber consulting'],
+        ['red-teaming', 'Red Teaming'],
+        ['governance-risk-compliance', 'Governance, Risk and Compliance'],
+        ['blue-teaming', 'Blue Teaming'],
+        ['cybersecurity-consulting', 'Cybersecurity Consulting'],
     ]);
     const serviceAreas = [];
     const servicesById = new Map();
@@ -91,7 +91,7 @@
         }
 
         const areaLabel = label || summary.querySelector('h2')?.textContent.trim() || id;
-        const button = createButton('service-browser-area', areaLabel, id, String(areaIndex + 1).padStart(2, '0'));
+        const button = createButton('service-browser-area', areaLabel, id, `${areaIndex + 1}.`);
         areaButtons.set(id, button);
         areasHost.append(button);
         serviceAreas.push({ id, label: areaLabel, services, line, button });
