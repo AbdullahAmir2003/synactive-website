@@ -692,10 +692,115 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .stat-number { color: var(--accent); font: 700 1rem var(--font-display); }
 
 .service-experience {
+    position: relative;
+    min-width: 0;
+}
+.service-browser {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+    grid-template-columns: minmax(190px, .78fr) minmax(220px, .95fr) minmax(0, 1.65fr);
     align-items: start;
-    gap: clamp(1.75rem, 4vw, 3.5rem);
+    gap: clamp(.65rem, 1.4vw, 1rem);
+}
+.service-browser-panel {
+    position: relative;
+    min-width: 0;
+    min-height: 19rem;
+    padding: clamp(.9rem, 1.8vw, 1.35rem);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 46px rgba(0,0,0,.2);
+}
+.service-browser-panel[hidden] { display: none !important; }
+.service-browser-panel:not([hidden]) { animation: service-panel-in .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes service-panel-in {
+    from { opacity: 0; transform: translateY(.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.service-browser-panel-title {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.service-browser-options { display: grid; gap: .45rem; }
+.service-browser-area,
+.service-browser-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    width: 100%;
+    min-height: 3.35rem;
+    padding: .8rem .85rem;
+    color: var(--text);
+    text-align: left;
+    background: #080b0c;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    cursor: pointer;
+    font: 600 .95rem/1.35 var(--font-body);
+    transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.service-browser-area:hover,
+.service-browser-option:hover {
+    color: var(--white);
+    background: rgba(255,255,255,.055);
+    border-color: rgba(238,254,0,.38);
+    transform: translateY(-1px);
+}
+.service-browser-area[aria-pressed="true"],
+.service-browser-option[aria-pressed="true"] {
+    color: var(--white);
+    background: rgba(238,254,0,.09);
+    border-color: rgba(238,254,0,.6);
+    box-shadow: 0 0 22px rgba(238,254,0,.07);
+}
+.service-browser-area:focus-visible,
+.service-browser-option:focus-visible { outline: 2px solid #EEFE00; outline-offset: 2px; }
+.service-browser-count { flex: 0 0 auto; color: var(--muted); font-size: .72rem; font-weight: 500; }
+.service-browser-detail { isolation: isolate; max-height: 72vh; overflow-y: auto; }
+.service-browser-detail-content { position: relative; z-index: 1; }
+.service-browser-service-title {
+    margin: 0 0 1rem;
+    color: var(--white);
+    font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.2 var(--font-display);
+    letter-spacing: -.035em;
+}
+.service-browser-detail-content .service-detail-head { grid-template-columns: 1fr auto; }
+.service-browser-detail-content .service-summary { max-width: 800px; margin: 0; color: var(--muted); }
+.service-browser-detail-content .service-facts { margin-top: 1.1rem; }
+.service-browser-detail-content .service-duration { color: #EEFE00; border-color: rgba(238,254,0,.25); background: rgba(238,254,0,.08); }
+.service-browser-detail-content .week-pill strong { color: var(--ink); background: #EEFE00; }
+.service-browser-detail-content .note { color: var(--muted); border-left-color: #EEFE00; background: rgba(238,254,0,.055); }
+.service-browser-detail .service-visual {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    border-radius: inherit;
+    opacity: .14;
+}
+.service-browser-detail .service-visual::before,
+.service-browser-detail .service-visual::after { opacity: .4; }
+.service-experience .service-browser-detail { grid-column: 3; }
+.service-experience .service-browser-list { grid-column: 2; }
+.service-experience .service-browser-areas { grid-column: 1; }
+@media (max-width: 860px) {
+    .service-browser { grid-template-columns: minmax(0, 1fr); }
+    .service-browser-panel { grid-column: 1 !important; min-height: 0; }
+    .service-browser-detail { max-height: none; overflow: visible; }
+    .service-browser-detail-content .service-facts { grid-template-columns: minmax(0, 1fr); }
+    .service-browser-detail-content .service-detail-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .service-browser-panel:not([hidden]) { animation: none; }
 }
 .service-line-list { position: relative; z-index: 1; display: grid; gap: .9rem; min-width: 0; }
 .service-line {

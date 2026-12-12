@@ -11,7 +11,7 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const serviceLines = Array.from(document.querySelectorAll('.service-line-collapsible'));
-    const serviceList = document.querySelector('.service-line-list');
+    const serviceBrowser = document.querySelector('[data-service-browser]');
     const colors = ['#8c7900', '#b9a700', '#EEFE00', '#fff37a'];
     let width = 0;
     let height = 0;
@@ -215,12 +215,14 @@
     }
 
     const updateEnergy = () => {
-        targetEnergy = serviceLines.some((line) => line.open) ? 0.75 : 0;
+        const detailVisible = Boolean(serviceBrowser?.querySelector('[data-service-detail]:not([hidden])'));
+        targetEnergy = serviceLines.some((line) => line.open) || detailVisible ? 0.75 : 0;
     };
 
     serviceLines.forEach((line) => line.addEventListener('toggle', updateEnergy));
-    serviceList?.addEventListener('pointerenter', () => { targetEnergy = 1; });
-    serviceList?.addEventListener('pointerleave', updateEnergy);
+    serviceBrowser?.addEventListener('service:selectionchange', updateEnergy);
+    serviceBrowser?.addEventListener('pointerenter', () => { targetEnergy = 1; });
+    serviceBrowser?.addEventListener('pointerleave', updateEnergy);
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
         else start();

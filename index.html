@@ -52,7 +52,22 @@
           <a class="btn btn-primary" href="https://app.youform.com/forms/5yljh5ch" target="_blank" rel="noopener noreferrer">Find the right service</a>
         </aside>
         <div class="service-experience">
-        <div class="service-line-list">
+          <div class="service-browser" data-service-browser>
+            <section class="service-browser-panel service-browser-areas" aria-label="Service areas">
+              <h3 class="service-browser-panel-title">Service areas</h3>
+              <div class="service-browser-options" data-service-areas></div>
+            </section>
+            <section class="service-browser-panel service-browser-list" aria-label="Services" data-service-list hidden>
+              <h3 class="service-browser-panel-title">Services</h3>
+              <div class="service-browser-options" data-service-options></div>
+            </section>
+            <section class="service-browser-panel service-browser-detail" aria-label="Service details" data-service-detail hidden>
+              <div class="service-browser-detail-content" data-service-detail-content></div>
+              <div class="service-visual" data-energy-ring aria-hidden="true"><canvas></canvas></div>
+            </section>
+          </div>
+          <div class="service-source" data-service-source hidden>
+          <div class="service-line-list">
         <details class="service-line service-line-collapsible service-line--red" id="red-teaming">
           <summary class="service-line-summary">
             <div class="service-line-heading"><div><h2 id="red-teaming-title">1. Red Teaming</h2><span class="service-line-count">7 services</span></div></div>
@@ -179,8 +194,8 @@
           </div>
           </div>
         </details>
-        </div>
-        <div class="service-visual" data-energy-ring aria-hidden="true"><canvas></canvas></div>
+          </div>
+          </div>
         </div>
       </div>
     </section>
@@ -361,6 +376,7 @@
   <script src="assets/page-router.js" defer></script>
   <script src="assets/light-curtain.js" defer></script>
   <script src="assets/light-bloom.js" defer></script>
+  <script src="assets/service-browser.js" defer></script>
   <script src="assets/service-energy-ring.js" defer></script>
   <script src="assets/cog-train.js" defer></script>
   <script src="assets/ambient-helix.js" defer></script>
