@@ -144,13 +144,19 @@
         title.className = 'service-browser-service-title';
         title.id = 'selected-service-title';
         title.textContent = service.title;
-        detailHost.replaceChildren(title);
-
-        Array.from(service.content.children).forEach((child) => {
+        const titleRow = document.createElement('div');
+        titleRow.className = 'service-browser-title-row';
+        const copiedContent = Array.from(service.content.children).map((child) => {
             const copy = child.cloneNode(true);
             clearIds(copy);
-            detailHost.append(copy);
+            return copy;
         });
+        const serviceHead = copiedContent.find((child) => child.matches('.service-detail-head'));
+        const duration = serviceHead?.querySelector('.service-duration');
+        duration?.remove();
+        if (duration) titleRow.append(duration);
+        titleRow.append(title);
+        detailHost.replaceChildren(titleRow, ...copiedContent);
 
         detailPanel.setAttribute('aria-labelledby', title.id);
         detailPanel.hidden = false;
