@@ -355,6 +355,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     content: '';
     transform: translate(20%, -30%);
 }
+.page-hero--helix::before,
+.page-hero--helix::after { display: none; }
 .hero::before,
 .page-hero::before {
     position: absolute;
@@ -1152,27 +1154,26 @@ body.page-process .footer-bottom { border-color: var(--ink); }
     overflow: hidden;
     isolation: isolate;
     pointer-events: none;
-    background: radial-gradient(ellipse at 54% 50%, rgba(35, 122, 113, .2), rgba(11, 26, 29, .08) 48%, transparent 76%);
-    -webkit-mask-image: linear-gradient(132deg, transparent 2%, #000 19%, #000 76%, transparent 99%);
-    mask-image: linear-gradient(132deg, transparent 2%, #000 19%, #000 76%, transparent 99%);
+    background: radial-gradient(ellipse at 54% 50%, rgba(35, 122, 113, .3), rgba(11, 26, 29, .12) 48%, transparent 76%);
+    -webkit-mask-image: linear-gradient(135deg, transparent 2%, #000 19%, #000 76%, transparent 99%);
+    mask-image: linear-gradient(135deg, transparent 2%, #000 19%, #000 76%, transparent 99%);
 }
 .helix-art::before {
     position: absolute;
     z-index: -1;
     inset: 8%;
-    background: radial-gradient(ellipse, rgba(42, 189, 165, .16), transparent 68%);
+    background: radial-gradient(ellipse, rgba(42, 189, 165, .24), transparent 68%);
     content: "";
     filter: blur(26px);
 }
-.helix-art--process { opacity: .76; }
-.helix-art--about { width: min(60%, 790px); opacity: .7; }
+.helix-art--process { opacity: .98; }
+.helix-art--about { width: min(60%, 790px); opacity: .94; }
 .helix-art canvas {
     position: absolute;
     inset: -14%;
     display: block;
     width: 128%;
     height: 128%;
-    transform: rotate(-12deg);
 }
 .process-cog-train {
     position: relative;
@@ -1313,7 +1314,7 @@ main[style*="max-width: 800px"] > div[style*="background: #0a1527"] p { color: v
     .logo-icon { height: 34px; }
     .container, .narrow-container, .hero-inner, .page-hero-inner, .hero-content { width: min(calc(100% - 2rem), var(--content-width)); }
     .hero, .page-hero { padding: 4.5rem 0 3.75rem; }
-    .helix-art--process, .helix-art--about { width: 100%; opacity: .45; -webkit-mask-image: linear-gradient(105deg, transparent 4%, rgba(0,0,0,.82) 48%, #000 100%); mask-image: linear-gradient(105deg, transparent 4%, rgba(0,0,0,.82) 48%, #000 100%); }
+    .helix-art--process, .helix-art--about { width: 100%; opacity: .82; -webkit-mask-image: linear-gradient(135deg, transparent 4%, rgba(0,0,0,.9) 35%, #000 100%); mask-image: linear-gradient(135deg, transparent 4%, rgba(0,0,0,.9) 35%, #000 100%); }
     .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
     .credential-card { min-height: 150px; padding: .8rem; }
     .credential-card img { height: 96px; }

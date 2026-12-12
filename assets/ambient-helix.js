@@ -32,7 +32,7 @@
             ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
             ctx.clearRect(0, 0, width, height);
 
-            const axisAngle = -0.56;
+            const axisAngle = Math.PI * 0.75; // Upper-right toward lower-left.
             const axisX = Math.cos(axisAngle);
             const axisY = Math.sin(axisAngle);
             const normalX = -axisY;
@@ -46,7 +46,7 @@
             const centerX = width * 0.52;
             const centerY = height * 0.51;
             const bars = width < 420 ? 30 : 42;
-            const phase = reducedMotion.matches ? 0 : time * 0.000075;
+            const phase = reducedMotion.matches ? 0 : time * 0.00012;
             const barLength = Math.max(26, Math.min(width, height) * 0.155);
             const barHeight = Math.max(5, Math.min(width, height) * 0.018);
 
@@ -59,7 +59,7 @@
                 const x = centerX + axisX * along + normalX * orbit;
                 const y = centerY + axisY * along + normalY * orbit;
                 const scale = 0.74 + depth * 0.26;
-                const alpha = 0.28 + depth * 0.55;
+                const alpha = 0.44 + depth * 0.56;
 
                 ctx.save();
                 ctx.translate(x, y);
@@ -67,15 +67,15 @@
                 ctx.scale(scale, scale);
                 ctx.globalAlpha = alpha;
                 ctx.shadowColor = depth > 0.52 ? accent : 'rgba(210, 242, 238, .6)';
-                ctx.shadowBlur = 7 + depth * 10;
+                ctx.shadowBlur = 12 + depth * 18;
 
                 const metal = ctx.createLinearGradient(0, -barHeight, 0, barHeight);
-                metal.addColorStop(0, '#f2fffc');
-                metal.addColorStop(0.13, '#91b5b2');
-                metal.addColorStop(0.34, '#d4e6e2');
+                metal.addColorStop(0, '#ffffff');
+                metal.addColorStop(0.13, '#b7ded8');
+                metal.addColorStop(0.34, '#f0fffc');
                 metal.addColorStop(0.55, '#244247');
                 metal.addColorStop(0.78, accent);
-                metal.addColorStop(1, '#17292d');
+                metal.addColorStop(1, '#365d5b');
 
                 ctx.fillStyle = metal;
                 ctx.beginPath();
@@ -83,7 +83,7 @@
                 ctx.fill();
 
                 ctx.shadowBlur = 0;
-                ctx.strokeStyle = 'rgba(239, 255, 251, .52)';
+                ctx.strokeStyle = 'rgba(248, 255, 254, .82)';
                 ctx.lineWidth = 0.7;
                 ctx.beginPath();
                 ctx.moveTo(-barLength * 0.42, -barHeight * 0.18);
